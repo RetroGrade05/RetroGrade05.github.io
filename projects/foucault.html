@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Foucault | Gabriel Ohnstad</title>
+  <meta name="description" content="A 4-layer STM32 gimbal driver board with USB-C PD and dual stepper drivers.">
+  <meta name="theme-color" content="#06050a">
+  <meta property="og:title" content="Project Foucault | Gabriel Ohnstad">
+  <meta property="og:description" content="A 4-layer STM32 gimbal driver board with USB-C PD and dual stepper drivers.">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=11">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Gabriel Ohnstad</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#projects" class="active">Projects</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-page">
+    <section class="page-hero wrap">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <p class="kicker">Summer 2026 &middot; Lead electrical &amp; firmware engineer</p>
+      <h1 class="display display-sm">Project Foucault</h1>
+      <p class="lede">A 2-axis gimbal controller for a camera and telescope mount. One USB-C cable in, two stepper motors out, Wi-Fi on board. It was my first board with more than two layers, and I designed and built it in about two months.</p>
+      <div class="chips chips-lg"><span>Altium Designer</span><span>4-layer PCB</span><span>STM32H562</span><span>Rust / Embassy</span><span>USB-C PD</span><span>TMC2209</span></div>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/RetroGrade05/Foucault1">Design files on GitHub</a>
+        <a class="btn" href="https://github.com/RetroGrade05/Foucault1/blob/master/Project%20Outputs%20for%20Gymbal/Job1.PDF">Schematic PDF</a>
+      </div>
+    </section>
+
+    <section class="wrap gallery gallery-feature">
+      <video src="../img/foucault-gimbal.mp4" poster="../img/foucault-gimbal-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="The gimbal tracking with a camera mounted"></video>
+      <img src="../img/foucault-board.jpg" alt="The assembled Foucault board" loading="lazy" data-zoom>
+      <img src="../img/foucault-xray.jpg" alt="X-ray of the assembled board" loading="lazy" data-zoom>
+      <img src="../img/foucault-render-top.jpg" alt="Altium 3D render, top side" loading="lazy" data-zoom>
+      <img src="../img/foucault-bench.jpg" alt="Gabriel inspecting the board at the bench" loading="lazy" data-zoom>
+    </section>
+
+    <section class="wrap prose-grid">
+      <article class="prose">
+        <h2 class="h3">The build</h2>
+        <p>A friend was building a motorized camera and telescope mount and needed something to drive it. I took that request to a 55 &times; 40.5&nbsp;mm, 4-layer board with 119 parts. USB-C power comes in through an STUSB4500 Power Delivery sink, which asks the charger for up to 20&nbsp;V. That rail feeds two TMC2209 stepper drivers directly and a TPS54202 buck that makes 3.3&nbsp;V for the logic.</p>
+        <p>An STM32H562 runs the show. It talks to both drivers over a shared single-wire UART, and an ST67W611M1 module adds Wi-Fi 6 and Bluetooth LE for wireless control. Instead of a debug header, I used Mill-Max pogo-pin pads for SWD, which saved board space and gave me an excuse to learn a new connector style. The firmware is Rust on the Embassy async framework.</p>
+
+        <h2 class="h3">The hard part</h2>
+        <p>Everything was a first. I'd never set up a layer stackup, routed a differential pair, placed parts smaller than 0805, or designed a board around an embedded processor. This board has about 48 parts in 0402 and a Top / GND / Power / Bottom stackup.</p>
+        <p>Then a BOM mismatch meant the USB-C connector didn't get assembled. It's a 16-pin, 0.5&nbsp;mm-pitch part, so I hand-soldered it myself. The board booted on the first try and drove the gimbal.</p>
+
+        <h2 class="h3">What's next</h2>
+        <p>We've found a fault when the motors run at high RPM, and I'm debugging that now. Rev 2 is already in design. It adds a slip ring for continuous pan, a DC barrel input next to USB-C, a hall sensor to home the pan axis, and a separate compute board for on-device camera tracking.</p>
+        <p>This board taught me more about signal integrity, routing and high-power circuits than any class had.</p>
+      </article>
+
+      <aside class="specs">
+        <h2 class="h3">Specs</h2>
+        <dl>
+          <dt>Board</dt><dd>55 &times; 40.5 mm, 4 layers</dd>
+          <dt>Stackup</dt><dd>Top / GND / Power / Bottom</dd>
+          <dt>Parts</dt><dd>119 placed, ~48 in 0402</dd>
+          <dt>MCU</dt><dd>STM32H562RG (Cortex-M33)</dd>
+          <dt>Power in</dt><dd>USB-C PD via STUSB4500, up to 20 V</dd>
+          <dt>Logic rail</dt><dd>TPS54202 buck to 3.3 V</dd>
+          <dt>Motors</dt><dd>2&times; TMC2209, 2 A each</dd>
+          <dt>Wireless</dt><dd>ST67W611M1, Wi-Fi 6 + BLE 5.4</dd>
+          <dt>Protection</dt><dd>TVS on VBUS, CC and motor rail</dd>
+          <dt>Debug</dt><dd>SWD on Mill-Max pogo pads</dd>
+          <dt>Firmware</dt><dd>Rust, Embassy, no_std</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="wrap gallery">
+      <img src="../img/foucault-render-side.jpg" alt="Render of the board on its mounting plate, side view" loading="lazy" data-zoom>
+      <img src="../img/foucault-render-mount.jpg" alt="Render of the board on its mounting plate" loading="lazy" data-zoom>
+    </section>
+
+    <nav class="wrap pager">
+      <span></span>
+      <a href="robotics.html">Next: CU Robotics Power</a>
+    </nav>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 class="footer-title">Let's build something.</h2>
+      <p class="footer-lede">I'm looking for Summer 2027 internships in flight hardware, avionics and board design.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">LinkedIn</a>
+        <a class="btn" href="https://github.com/RetroGrade05">GitHub</a>
+        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf">Résumé PDF</a>
+      </div>
+      <div class="footer-base">
+        <span>gabrielohnstadprofessional@gmail.com</span>
+        <span>Boulder, CO &middot; Self-hosted on my TrueNAS server</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">&times;</button></div>
+  <script src="../site.js?v=11" defer></script>
+</body>
+</html>

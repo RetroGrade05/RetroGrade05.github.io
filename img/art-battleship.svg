@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke="#b48cff" stroke-width="1.5">
+<path d="M110 30v260M110 30h260" stroke-opacity=".25"/>
+<path d="M136 30v260M110 56h260" stroke-opacity=".25"/>
+<path d="M162 30v260M110 82h260" stroke-opacity=".25"/>
+<path d="M188 30v260M110 108h260" stroke-opacity=".25"/>
+<path d="M214 30v260M110 134h260" stroke-opacity=".25"/>
+<path d="M240 30v260M110 160h260" stroke-opacity=".25"/>
+<path d="M266 30v260M110 186h260" stroke-opacity=".25"/>
+<path d="M292 30v260M110 212h260" stroke-opacity=".25"/>
+<path d="M318 30v260M110 238h260" stroke-opacity=".25"/>
+<path d="M344 30v260M110 264h260" stroke-opacity=".25"/>
+<path d="M370 30v260M110 290h260" stroke-opacity=".25"/>
+<rect x="140" y="60" width="96" height="18" rx="8" stroke-width="2"/>
+<rect x="270" y="86" width="18" height="70" rx="8" stroke-width="2"/>
+<rect x="166" y="190" width="70" height="18" rx="8" stroke-width="2"/>
+<rect x="322" y="190" width="18" height="44" rx="8" stroke-width="2"/>
+<path d="M168.0 62.0l14 14M182.0 62.0l-14 14" stroke="#d6c2ff" stroke-width="2.5"/>
+<path d="M194.0 62.0l14 14M208.0 62.0l-14 14" stroke="#d6c2ff" stroke-width="2.5"/>
+<path d="M272.0 114.0l14 14M286.0 114.0l-14 14" stroke="#d6c2ff" stroke-width="2.5"/>
+<path d="M194.0 192.0l14 14M208.0 192.0l-14 14" stroke="#d6c2ff" stroke-width="2.5"/>
+<circle cx="253.0" cy="173.0" r="3" fill="#b48cff" fill-opacity=".5" stroke="none"/>
+<circle cx="123.0" cy="251.0" r="3" fill="#b48cff" fill-opacity=".5" stroke="none"/>
+<circle cx="305.0" cy="43.0" r="3" fill="#b48cff" fill-opacity=".5" stroke="none"/>
+<circle cx="227.0" cy="121.0" r="3" fill="#b48cff" fill-opacity=".5" stroke="none"/>
+<circle cx="357.0" cy="277.0" r="3" fill="#b48cff" fill-opacity=".5" stroke="none"/>
+<circle cx="149.0" cy="147.0" r="3" fill="#b48cff" fill-opacity=".5" stroke="none"/>
+<circle cx="279.0" cy="121.0" r="20" stroke="#d6c2ff" stroke-dasharray="3 5"/>
+<text x="24" y="292" fill="#d6c2ff" font-family="monospace" font-size="13" letter-spacing="3" stroke="none">STM32 // C</text></svg>

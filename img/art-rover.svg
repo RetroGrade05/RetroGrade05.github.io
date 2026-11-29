@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke="#b48cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 262 C80 230 150 250 230 236 S380 214 480 240" stroke-opacity=".35"/>
+  <path d="M0 282 C120 262 220 276 320 262 S430 252 480 262" stroke-opacity=".2"/>
+  <rect x="120" y="120" width="230" height="64" rx="4"/>
+  <rect x="140" y="132" width="70" height="40" rx="2" stroke-opacity=".6"/>
+  <path d="M222 140h110M222 152h80M222 164h96" stroke-opacity=".5"/>
+  <path d="M300 120v-46h22v46"/><rect x="292" y="56" width="38" height="20" rx="3"/>
+  <circle cx="311" cy="66" r="6" fill="#b48cff" fill-opacity=".35"/>
+  <path d="M135 184l-14 34M235 184v34M335 184l14 34"/>
+  <circle cx="121" cy="232" r="24"/><circle cx="235" cy="232" r="24"/><circle cx="349" cy="232" r="24"/>
+  <circle cx="121" cy="232" r="7"/><circle cx="235" cy="232" r="7"/><circle cx="349" cy="232" r="7"/>
+  <path d="M330 66c40-20 80-20 110 4" stroke-dasharray="4 8" stroke-opacity=".6"/>
+  <path d="M330 66c40 0 76 14 100 40" stroke-dasharray="4 8" stroke-opacity=".4"/>
+  <text x="24" y="40" fill="#d6c2ff" stroke="none" font-family="monospace" font-size="13" letter-spacing="3">ORB-SLAM2 // ROS</text>
+  <circle cx="420" cy="40" r="3" fill="#d6c2ff" stroke="none"/><circle cx="440" cy="52" r="2" fill="#b48cff" stroke="none"/><circle cx="400" cy="60" r="2" fill="#b48cff" stroke="none"/>
+</svg>

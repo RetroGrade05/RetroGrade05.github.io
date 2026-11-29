@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke="#b48cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M40 60h400M40 240h400" stroke-opacity=".15"/>
+  <path d="M40 150h400" stroke-opacity=".25" stroke-dasharray="3 6"/>
+  <path d="M40 210 C90 210 100 70 140 80 S180 150 200 150 S240 148 440 150" stroke="#d6c2ff" stroke-width="2.5"/>
+  <path d="M40 210 L120 210 L120 150 L440 150" stroke-opacity=".5" stroke-dasharray="6 6"/>
+  <path d="M250 190v60l52-30z"/>
+  <path d="M230 205h20M230 235h20M302 220h40M322 220v-30h-80v15" stroke-opacity=".8"/>
+  <text x="258" y="212" fill="#b48cff" stroke="none" font-family="monospace" font-size="12">−</text>
+  <text x="258" y="240" fill="#b48cff" stroke="none" font-family="monospace" font-size="12">+</text>
+  <rect x="268" y="183" width="26" height="12" rx="2" stroke-opacity=".7"/>
+  <path d="M360 40v40M350 50h20M350 70h20M352 50l16 20M368 50l-16 20" stroke-opacity=".5"/>
+  <text x="40" y="40" fill="#d6c2ff" stroke="none" font-family="monospace" font-size="13" letter-spacing="3">Kp + Ki/s</text>
+</svg>

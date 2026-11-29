@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Ohnstad | Electrical &amp; Aerospace Engineering</title>
   <meta name="description" content="Gabriel Ohnstad, dual electrical and aerospace engineering student at CU Boulder. Flight hardware, PCB design, embedded firmware.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="hero">
@@ -33,6 +33,14 @@
           <span class="when">Summer 2026</span>
         </div>
         <p class="stack">Altium &middot; 4-layer PCB &middot; STM32 &middot; Rust (no_std) &middot; USB-C PD</p>
+        <figure class="media">
+          <video src="img/foucault-gimbal.mp4" poster="img/foucault-gimbal-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="The gimbal tracking with a camera mounted"></video>
+          <img src="img/foucault-board.jpg" alt="The assembled Foucault controller board" loading="lazy">
+          <img src="img/foucault-xray.jpg" alt="X-ray of the assembled board showing the MCU and stepper drivers" loading="lazy">
+          <img src="img/foucault-render-top.jpg" alt="Altium 3D render of the board" loading="lazy">
+          <img src="img/foucault-bench.jpg" alt="Gabriel inspecting the board at the bench" loading="lazy">
+          <figcaption>The finished gimbal running, the assembled board, an X-ray of it, the Altium render, and bring-up at the bench.</figcaption>
+        </figure>
         <p>A friend needed a driver for a camera and telescope gimbal. I took that request to a 4-layer board that drives two 2&nbsp;A stepper motors, and designed and built it in about two months. The firmware is bare-metal Rust on an STM32. It negotiates USB-C Power Delivery, microsteps both axes, and takes commands wirelessly.</p>
         <p><strong>Challenge.</strong> This was my first board with more than two layers. I'd never set up a layer stackup, routed a differential pair, placed parts smaller than 0805, or designed a board around an embedded processor. Then a BOM mismatch meant the USB-C connector didn't get assembled, so I hand-soldered it myself. It booted on the first try and worked for my friend's gimbal.</p>
         <p><strong>What's next.</strong> We've found a fault when the motors run at high RPM, and I'm debugging that now. The board taught me more about signal integrity, routing and high-power circuits than any class had.</p>
@@ -45,6 +53,11 @@
           <span class="when">2024 to present</span>
         </div>
         <p class="stack">Altium &middot; CAN &middot; SPI &middot; buck converters &middot; oscilloscopes &amp; current probes</p>
+        <figure class="photos">
+          <img src="img/robotics-board.jpg" alt="A CU Robotics power board" loading="lazy">
+          <img src="img/robotics-robot.jpg" alt="A competition robot on the bench during integration" loading="lazy">
+          <img src="img/robotics-bench.jpg" alt="Bench testing a power board" loading="lazy">
+        </figure>
         <p>As electrical team lead I run hardware selection, PCB layout and bring-up for the high-current power distribution boards on our competition robots. I also co-designed the avionics for a 24&nbsp;V quadcopter around a Teensy 4.1, a DJI DR16 receiver, an ICM-20649 IMU and brushless ESCs.</p>
         <p><strong>Challenge.</strong> Our boards kept dying to over-voltage and over-current transients. I chased the faults with scopes and current probes, wrote test procedures for the team, and designed a 100&nbsp;W automated variable-load PCB so every board gets stressed on the bench before it goes on a robot.</p>
       </article>

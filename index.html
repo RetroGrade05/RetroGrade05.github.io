@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Ohnstad | Electrical &amp; Aerospace Engineering</title>
+  <meta name="description" content="Gabriel Ohnstad, dual electrical and aerospace engineering student at CU Boulder. Flight hardware, PCB design, embedded firmware.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Gabriel Ohnstad</h1>
+      <p class="tagline">Dual B.S. Electrical &amp; Aerospace Engineering, University of Colorado Boulder &middot; Est. graduation Dec 2027</p>
+      <p class="lede">I design boards, write the firmware that runs on them, and test them until they work. Right now that's flight hardware at LASP and power electronics for CU Robotics.</p>
+      <nav class="links" aria-label="Contact">
+        <a class="btn primary" href="Gabriel_Ohnstad_Resume.pdf">Download résumé (PDF)</a>
+        <a class="btn" href="mailto:gabrielohnstadprofessional@gmail.com">gabrielohnstadprofessional@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">linkedin.com/in/gabrielohnstad</a>
+        <a class="btn" href="https://github.com/RetroGrade05">github.com/RetroGrade05</a>
+      </nav>
+      <p class="meta">Boulder, CO &middot; U.S. Citizen &middot; NASA LOC40 clearance &middot; Eagle Scout</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Project Foucault: 2-axis gimbal controller</h3>
+          <span class="when">Summer 2026</span>
+        </div>
+        <p class="stack">Altium &middot; 4-layer PCB &middot; STM32 &middot; Rust (no_std) &middot; USB-C PD</p>
+        <p>A friend needed a driver for a camera and telescope gimbal. I took that request to a 4-layer board that drives two 2&nbsp;A stepper motors, and designed and built it in about two months. The firmware is bare-metal Rust on an STM32. It negotiates USB-C Power Delivery, microsteps both axes, and takes commands wirelessly.</p>
+        <p><strong>Challenge.</strong> This was my first board with more than two layers. I'd never set up a layer stackup, routed a differential pair, placed parts smaller than 0805, or designed a board around an embedded processor. Then a BOM mismatch meant the USB-C connector didn't get assembled, so I hand-soldered it myself. It booted on the first try and worked for my friend's gimbal.</p>
+        <p><strong>What's next.</strong> We've found a fault when the motors run at high RPM, and I'm debugging that now. The board taught me more about signal integrity, routing and high-power circuits than any class had.</p>
+        <p class="more"><a href="https://github.com/RetroGrade05/Foucault1">Design files and firmware on GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>CU Robotics: power distribution and a 100&nbsp;W electronic load</h3>
+          <span class="when">2024 to present</span>
+        </div>
+        <p class="stack">Altium &middot; CAN &middot; SPI &middot; buck converters &middot; oscilloscopes &amp; current probes</p>
+        <p>As electrical team lead I run hardware selection, PCB layout and bring-up for the high-current power distribution boards on our competition robots. I also co-designed the avionics for a 24&nbsp;V quadcopter around a Teensy 4.1, a DJI DR16 receiver, an ICM-20649 IMU and brushless ESCs.</p>
+        <p><strong>Challenge.</strong> Our boards kept dying to over-voltage and over-current transients. I chased the faults with scopes and current probes, wrote test procedures for the team, and designed a 100&nbsp;W automated variable-load PCB so every board gets stressed on the bench before it goes on a robot.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Project Insight: autonomous Mars-analog rover</h3>
+          <span class="when">2024 to 2025</span>
+        </div>
+        <p class="stack">Jetson Nano &middot; ROS &middot; ORB-SLAM2 &middot; Arduino &middot; LiPo power</p>
+        <p>I was the systems and electrical engineer for a Colorado Space Grant rover. I built the electrical and compute systems, ran ORB-SLAM2 visual SLAM on a Jetson Nano under ROS, and linked it over UART to an Arduino motor controller. Power came from hot-swappable 3S LiPo packs through a 5&nbsp;V buck so we could run long desert heats.</p>
+        <p><strong>Challenge.</strong> Partway through we had more scope than time. It was the first time I had to make the call to cut features so the team would still deliver. The rover went on to win the 2025 COSGC Best Autonomy Award at Great Sand Dunes, and our paper won Best Section Paper at the Space Grant Research Symposium.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>STM32 touchscreen Battleship</h3>
+          <span class="when">Spring 2026</span>
+        </div>
+        <p class="stack">Embedded C &middot; STM32 &middot; SPI &middot; I2C</p>
+        <p>A full Battleship game on an STM32 discovery board for Embedded Software Engineering (ECEN 2370). I wrote the low-level drivers for the LCD and touch input, a heuristic AI opponent, and a scoreboard stored in I2C EEPROM.</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Analog PI controller and H-bridge robot</h3>
+          <span class="when">Spring 2026</span>
+        </div>
+        <p class="stack">SPICE &middot; discrete MOSFET/BJT &middot; Digilent AD2 &middot; oscilloscopes</p>
+        <p>For Electronics Design Lab (ECEN 2270) I simulated, built and debugged discrete H-bridges, an R-2R DAC and a closed-loop analog PI motor controller. I measured transfer functions from 200&nbsp;Hz to 10&nbsp;kHz, then put it all into an autonomous runaway alarm-clock robot with a battery under-voltage cutoff.</p>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="project-head"><h3>LASP, Laboratory for Atmospheric and Space Physics</h3><span class="when">Oct 2024 to present</span></div>
+        <p class="role">Student Electrical Engineer (previously Student Network Engineer)</p>
+        <p>I did the schematic for a flight PCB with analog sampling, FPGA logic and LVDS links, which is now in fabrication. I'm building ground support boards, evaluating radiation-tested parts for flight designs, and working on instrument temperature control with Lake Shore cryogenic sensors. Before that I ran network infrastructure and automated switch updates with Ansible.</p>
+      </div>
+      <div class="job">
+        <div class="project-head"><h3>Cablenet Aerospace</h3><span class="when">Jul 2023 to Aug 2025</span></div>
+        <p class="role">Project Manager &amp; Electrical Technician II</p>
+        <p>I built flight wire harnesses and customer-operated EGSE to IPC/WHMA-A-620 Class 3 and AS9100. I was promoted to project manager in 2024 and led assembly and hi-pot testing of 3-bay racks.</p>
+      </div>
+      <div class="job">
+        <div class="project-head"><h3>CU Boulder Student Cluster Competition (ISC 2027)</h3><span class="when">Nov 2026 to present</span></div>
+        <p class="role">Team Captain</p>
+        <p>I led hardware selection for an 8&times; H200 NVL cluster under a 6&nbsp;kW power cap and co-wrote the team's proposal.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Hardware &amp; test</dt><dd>Altium Designer, Fusion 360, LTspice, SimetriX, oscilloscopes, logic analyzers, current probes, Digilent AD2</dd>
+        <dt>Languages</dt><dd>C/C++, Rust (no_std), Python, Verilog, RISC-V assembly, MATLAB</dd>
+        <dt>Interfaces</dt><dd>CAN, SPI, I2C, UART, USB-C PD, LVDS, Ethernet</dd>
+        <dt>Credentials</dt><dd>NASA LOC40 clearance, SolidWorks CSWA, IPC-A-620 &amp; AS9100 trained, CompTIA+</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Gabriel Ohnstad &middot; <a href="mailto:gabrielohnstadprofessional@gmail.com">gabrielohnstadprofessional@gmail.com</a> &middot; <a href="Gabriel_Ohnstad_Resume.pdf">Résumé</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homelab & This Website | Gabriel Ohnstad</title>
+  <meta name="description" content="A self-built TrueNAS server with a ZFS mirror that hosts this site through a Cloudflare tunnel.">
+  <meta name="theme-color" content="#06050a">
+  <meta property="og:title" content="Homelab & This Website | Gabriel Ohnstad">
+  <meta property="og:description" content="A self-built TrueNAS server with a ZFS mirror that hosts this site through a Cloudflare tunnel.">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=14">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Gabriel Ohnstad</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#projects" class="active">Projects</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-page">
+    <section class="page-hero wrap">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <p class="kicker">Summer 2025 to present &middot; Personal project</p>
+      <h1 class="display display-sm">Homelab &amp; This Website</h1>
+      <p class="lede">A TrueNAS server I planned, built and run at home, which now also serves the site you're reading. "Public web server" was on my homelab plan in 2025. This is it.</p>
+      <div class="chips chips-lg"><span>TrueNAS SCALE</span><span>ZFS mirror</span><span>Docker</span><span>nginx</span><span>Cloudflare Tunnel</span><span>3D printing</span><span>HTML / CSS</span></div>
+    </section>
+
+    <section class="wrap gallery gallery-1">
+      <div class="art-frame"><img src="../img/art-homelab.svg?v=14" alt=""></div>
+    </section>
+
+    <section class="wrap prose-grid">
+      <article class="prose">
+        <h2 class="h3">Planned like a project</h2>
+        <p>I ran the homelab the way I'd run an engineering project. I wrote an objectives doc with services, required skills and hardware requirements, kept a Gantt chart, and posted weekly quad charts with goals, obstacles and fixes. I also reviewed the architecture with a mentor before buying parts. The requirements were redundant storage across at least two drives, a separate boot SSD and a cache SSD, Docker for services, and eventually a public website.</p>
+
+        <h2 class="h3">The server</h2>
+        <p>The NAS is a mini-ITX build on an ASRock H270M-ITX/ac with an Intel i5-7500 and 16&nbsp;GB of RAM, running TrueNAS SCALE. Two 8&nbsp;TB Seagate IronWolf drives form a ZFS mirror, so either drive can die without losing data. The boot pool is mirrored across two SSDs, and a 500&nbsp;GB NVMe drive serves as an L2ARC read cache. Nextcloud runs as an app with nightly snapshots kept for two weeks. I 3D-printed housings and mounts for the build.</p>
+
+        <h2 class="h3">Hosting this site</h2>
+        <p>The site is hand-written HTML and CSS with a small Python build script that wraps each page in a shared header and footer. It runs on the NAS as a TrueNAS custom app with two containers. nginx serves the files read-only from their own ZFS dataset, and cloudflared opens an outbound tunnel to Cloudflare. That means no ports are open on my home network, no dynamic DNS, and HTTPS at Cloudflare's edge. Deploying is one rsync over SSH, and the build stamps a version on every asset so Cloudflare's cache never serves stale CSS or photos.</p>
+      </article>
+      <aside class="specs">
+        <h2 class="h3">At a glance</h2>
+        <dl>
+          <dt>OS</dt><dd>TrueNAS SCALE 25.10</dd>
+          <dt>Board</dt><dd>ASRock H270M-ITX/ac</dd>
+          <dt>CPU / RAM</dt><dd>Intel i5-7500, 16 GB</dd>
+          <dt>Data</dt><dd>2&times; 8 TB IronWolf, ZFS mirror</dd>
+          <dt>Boot</dt><dd>2&times; 512 GB SSD, mirrored</dd>
+          <dt>Cache</dt><dd>500 GB NVMe L2ARC</dd>
+          <dt>Apps</dt><dd>Nextcloud, this website</dd>
+          <dt>Web stack</dt><dd>nginx + Cloudflare Tunnel</dd>
+          <dt>Backups</dt><dd>Nightly ZFS snapshots</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <nav class="wrap pager">
+      <a href="robotics.html">Prev: CU Robotics Power</a>
+      <a href="rover.html">Next: Project Insight Rover</a>
+    </nav>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 class="footer-title">Let's build something.</h2>
+      <p class="footer-lede">I'm looking for Summer 2027 internships in flight hardware, avionics and board design.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">LinkedIn</a>
+        <a class="btn" href="https://github.com/RetroGrade05">GitHub</a>
+        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf?v=14">Résumé PDF</a>
+      </div>
+      <div class="footer-base">
+        <span>gabrielohnstadprofessional@gmail.com</span>
+        <span>Boulder, CO &middot; Self-hosted on my TrueNAS server</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">&times;</button></div>
+  <script src="../site.js?v=14" defer></script>
+</body>
+</html>

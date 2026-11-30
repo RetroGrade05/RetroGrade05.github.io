@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=12">
+  <link rel="stylesheet" href="../style.css?v=14">
 </head>
 <body>
   <header class="topbar">
@@ -32,40 +32,45 @@
   <main class="project-page">
     <section class="page-hero wrap">
       <a class="back" href="../index.html#projects">All projects</a>
-      <p class="kicker">Sep 2024 &ndash; May 2025 &middot; Systems &amp; electrical engineer</p>
+      <p class="kicker">Sep 2024 &ndash; May 2025 &middot; Systems engineer</p>
       <h1 class="display display-sm">Project Insight Rover</h1>
-      <p class="lede">An autonomous Mars-analog rover for the Colorado Space Grant Consortium. It navigated the Great Sand Dunes on its own and won the 2025 COSGC Best Autonomy Award.</p>
-      <div class="chips chips-lg"><span>Jetson Nano</span><span>ROS Melodic</span><span>ORB-SLAM2</span><span>Arduino</span><span>rosserial</span><span>3S LiPo</span></div>
+      <p class="lede">A 4&nbsp;kg autonomous rover for the Colorado Space Grant Mars Rover Challenge, built in one semester by a seven-person team of mostly freshmen. At Great Sand Dunes it finished four of five courses and won the award for Outstanding Demonstration of Advanced Autonomy.</p>
+      <div class="chips chips-lg"><span>Systems engineering</span><span>Jetson Nano</span><span>ROS Melodic</span><span>ORB-SLAM2</span><span>Arduino</span><span>3S LiPo</span></div>
     </section>
 
     <section class="wrap gallery gallery-1">
-      <div class="art-frame"><img src="../img/art-rover.svg?v=12" alt=""></div>
+      <div class="art-frame"><img src="../img/art-rover.svg?v=14" alt=""></div>
     </section>
 
     <section class="wrap prose-grid">
       <article class="prose">
-        <h2 class="h3">The build</h2>
-        <p>I architected the rover's electrical and compute systems. An NVIDIA Jetson Nano ran Ubuntu and ROS Melodic, with ORB-SLAM2 visual SLAM and move_base path planning. It sent velocity commands over a rosserial UART link to an Arduino and Ardumoto motor controller. Three ultrasonic sensors, one forward and two angled at 30&deg;, fed a three-mode state machine.</p>
-        <p>Power came from hot-swappable parallel 3S LiPo packs through a 5&nbsp;V buck, so we could swap batteries during long desert heats. The team also added laser-cut sand walls and 3D-printed gear stilts that raised ground clearance from 1.75&Prime; to 4.5&Prime;.</p>
+        <h2 class="h3">My role</h2>
+        <p>I was the team's systems engineer. I owned how the mechanical, electrical and software subteams' work fit together: the system architecture, interfaces between subsystems, integration and wiring. I also picked up slack wherever a subteam needed it. Our design-review and documentation process meant every component decision was written down and traceable, which paid off when we had to modify the rover between runs.</p>
+
+        <h2 class="h3">The system</h2>
+        <p>Compute was split in two. A Jetson Nano ran Ubuntu, ROS Melodic and ORB-SLAM2 to map the course, and sent velocity commands over rosserial to an Arduino Uno and Ardumoto motor driver. An 11.1&nbsp;V 3S LiPo fed the Arduino directly and the Jetson through a 5&nbsp;V buck, and packs could be swapped in parallel without crashing the Jetson. The acrylic chassis slotted together like a puzzle so any part could be replaced in minutes, with sealed bays to keep sand off the electronics. 3D-printed gear stilts raised ground clearance from 1.75&Prime; to 4.5&Prime;.</p>
+        <p>Late in the project, visual SLAM proved too slow to initialize and too flat for dune terrain. We added three ultrasonic sensors (one forward, two at 30&deg;) and gave the Arduino three modes: follow the Jetson unless an obstacle is close, pure ultrasonic avoidance, or drive straight. We picked the mode per course in the field.</p>
 
         <h2 class="h3">The hard part</h2>
-        <p>Partway through we had more scope than time. It was the first time I had to make the call to cut features so the team would still deliver. The rover finished four of five courses at Great Sand Dunes, won Best Autonomy, and our paper won Best Section Paper at the Space Grant Research Symposium.</p>
+        <p>Partway through, we had more scope than time. It was the first time I had to make the call to cut features so the team would still deliver. At the competition, the PLA stilt gears wore down under motor torque, so we pulled the stilts after the first course and ran two of them on the final course for extra clearance. All three batteries were drained by the end of the 3-hour round.</p>
+        <p>Field changes stayed fast because of the integration work: clean cable management, plus extra voltage and ground pins I added to the Ardumoto, meant we could re-flash and rewire between runs. The team's paper credits the integration with letting every subsystem work in competition. That paper also won Best Section Paper at the Space Grant Research Symposium.</p>
       </article>
       <aside class="specs">
         <h2 class="h3">At a glance</h2>
         <dl>
-          <dt>Compute</dt><dd>Jetson Nano, Ubuntu 18.04</dd>
+          <dt>Role</dt><dd>Systems engineer, 7-person team</dd>
+          <dt>Class</dt><dd>4 kg autonomous rover</dd>
+          <dt>Compute</dt><dd>Jetson Nano + Arduino Uno</dd>
           <dt>Software</dt><dd>ROS Melodic, ORB-SLAM2, move_base</dd>
-          <dt>Motors</dt><dd>Arduino Uno + Ardumoto</dd>
-          <dt>Link</dt><dd>rosserial over UART</dd>
-          <dt>Power</dt><dd>Parallel 3S LiPo, 5 V buck</dd>
-          <dt>Result</dt><dd>4 of 5 courses, Best Autonomy 2025</dd>
+          <dt>Power</dt><dd>11.1 V 2200 mAh LiPo, 5 V buck</dd>
+          <dt>Clearance</dt><dd>1.75&Prime; &rarr; 4.5&Prime; with gear stilts</dd>
+          <dt>Result</dt><dd>4 of 5 courses, Advanced Autonomy award</dd>
         </dl>
       </aside>
     </section>
 
     <nav class="wrap pager">
-      <a href="robotics.html">Prev: CU Robotics Power</a>
+      <a href="homelab.html">Prev: Homelab &amp; This Website</a>
       <a href="battleship.html">Next: STM32 Battleship</a>
     </nav>
   </main>
@@ -79,7 +84,7 @@
         <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">LinkedIn</a>
         <a class="btn" href="https://github.com/RetroGrade05">GitHub</a>
-        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf">Résumé PDF</a>
+        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf?v=14">Résumé PDF</a>
       </div>
       <div class="footer-base">
         <span>gabrielohnstadprofessional@gmail.com</span>
@@ -88,6 +93,6 @@
     </div>
   </footer>
   <div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">&times;</button></div>
-  <script src="../site.js?v=12" defer></script>
+  <script src="../site.js?v=14" defer></script>
 </body>
 </html>

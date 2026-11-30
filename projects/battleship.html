@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=14">
+  <link rel="stylesheet" href="../style.css?v=15">
 </head>
 <body>
   <header class="topbar">
@@ -34,25 +34,39 @@
       <a class="back" href="../index.html#projects">All projects</a>
       <p class="kicker">Spring 2026 &middot; ECEN 2370 Embedded Software Engineering</p>
       <h1 class="display display-sm">STM32 Battleship</h1>
-      <p class="lede">A full game of Battleship on an STM32 discovery board, with a touchscreen, an AI opponent and a scoreboard that survives power cycles.</p>
-      <div class="chips chips-lg"><span>Embedded C</span><span>STM32</span><span>SPI</span><span>I2C</span><span>LCD</span><span>Touch</span></div>
+      <p class="lede">Battleship on an STM32F429 Discovery board's touchscreen, written in C as my final project. It has a hunt-and-kill AI opponent, two-player hot-seat, and a hit heatmap that survives power cycles. Every line of the game code is hand-written by me, with no AI-generated code.</p>
+      <div class="chips chips-lg"><span>Embedded C</span><span>STM32F429</span><span>Interrupts</span><span>Timers</span><span>Internal flash</span><span>Hardware RNG</span><span>Touchscreen</span></div>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/RetroGrade05/Embedded-C-Battleship">Code on GitHub</a>
+      </div>
     </section>
 
     <section class="wrap gallery gallery-1">
-      <div class="art-frame"><img src="../img/art-battleship.svg?v=14" alt=""></div>
+      <div class="art-frame"><img src="../img/art-battleship.svg?v=15" alt=""></div>
     </section>
 
     <section class="wrap prose-grid">
       <article class="prose">
-        <h2 class="h3">The build</h2>
-        <p>I wrote the low-level C drivers myself: LCD graphics, touch input, and an I2C EEPROM that stores the scoreboard. On top of those sits the game and a heuristic AI opponent.</p>
+        <h2 class="h3">The game</h2>
+        <p>The course provided the display, touchscreen and SDRAM drivers. I wrote the game on top: board and ship models, placement with rotation and collision checks, the turn loop, a touch UI with on-screen buttons, and hit and miss animations. Players place three ships (4, 3 and 2 tiles) on a 7&nbsp;&times;&nbsp;7 grid. In two-player mode the attacker sees the opponent's board with unhit ships hidden and can flip to their own board.</p>
+
+        <h2 class="h3">The AI</h2>
+        <p>The single-player opponent hunts with the STM32's hardware random number generator. Once it lands a hit, it switches to a kill mode that probes the four tiles around the last hit until the ship sinks, then goes back to hunting.</p>
+
+        <h2 class="h3">Using the hardware</h2>
+        <p>The scoreboard is a heatmap. At the end of every game, each tile's hits are added to a running total that I erase and reprogram into the last sector of internal flash, so the data survives power cycles. The scoreboard screen draws the whole board as a color gradient of where ships get hit most.</p>
+        <p>Holding the blue user button for more than three seconds resets to the main menu from anywhere. A rising/falling-edge EXTI interrupt starts and stops TIM6, which counts whole seconds while the button is held. A quick tap does nothing, so the game can't be reset by accident.</p>
       </article>
       <aside class="specs">
         <h2 class="h3">At a glance</h2>
         <dl>
-          <dt>Platform</dt><dd>STM32 discovery board</dd>
-          <dt>Language</dt><dd>C</dd>
-          <dt>Drivers</dt><dd>LCD, touch, I2C EEPROM</dd>
+          <dt>Board</dt><dd>STM32F429I-DISC1</dd>
+          <dt>Language</dt><dd>C, STM32 HAL</dd>
+          <dt>Modes</dt><dd>vs. AI, two-player, heatmap</dd>
+          <dt>AI</dt><dd>Hunt / kill, hardware RNG</dd>
+          <dt>Storage</dt><dd>Internal flash, sector 23</dd>
+          <dt>Peripherals</dt><dd>TIM6, EXTI0, RNG, LCD, touch</dd>
+          <dt>Code</dt><dd>Hand-written, no AI-generated code</dd>
           <dt>Grade</dt><dd>A</dd>
         </dl>
       </aside>
@@ -73,7 +87,7 @@
         <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">LinkedIn</a>
         <a class="btn" href="https://github.com/RetroGrade05">GitHub</a>
-        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf?v=14">Résumé PDF</a>
+        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf?v=15">Résumé PDF</a>
       </div>
       <div class="footer-base">
         <span>gabrielohnstadprofessional@gmail.com</span>
@@ -82,6 +96,6 @@
     </div>
   </footer>
   <div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">&times;</button></div>
-  <script src="../site.js?v=14" defer></script>
+  <script src="../site.js?v=15" defer></script>
 </body>
 </html>

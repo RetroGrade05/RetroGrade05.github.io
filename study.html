@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working Projects | Gabriel Ohnstad</title>
+  <meta name="description" content="My self-run semester: board builds and study courses with real deadlines, tracked live.">
+  <meta name="theme-color" content="#06050a">
+  <meta property="og:title" content="Working Projects | Gabriel Ohnstad">
+  <meta property="og:description" content="My self-run semester: board builds and study courses with real deadlines, tracked live.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Gabriel Ohnstad</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#projects">Projects</a>
+        <a href="study.html" class="active">Now</a>
+        <a href="resume.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="project-page study">
+    <section class="page-hero wrap">
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span> Live &middot; updated as I work</p>
+      <h1 class="display display-sm">Working Projects</h1>
+      <p class="lede">I run my break and semester side projects like a class. Due dates are set ahead of time, finished work gets a design review, and late work stays marked late. Status on this page comes straight from that schedule.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="stats study-stats" id="st-stats"></div>
+    </section>
+
+    <section class="wrap study-block">
+      <div class="study-head">
+        <h2 class="h3">Hours</h2>
+        <p class="muted small" id="st-week-note"></p>
+      </div>
+      <div class="heat-wrap">
+        <div class="heat-days" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
+        <div class="heat" id="st-heat" role="img" aria-label="Hours worked per day"></div>
+      </div>
+      <div class="heat-legend small muted">
+        <span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span>
+        <span class="heat-legend-sep">bar under each week = hours vs. weekly target</span>
+      </div>
+    </section>
+
+    <section class="wrap study-block study-split">
+      <div>
+        <div class="study-head"><h2 class="h3">Calendar</h2></div>
+        <div class="cal-months" id="st-cal"></div>
+      </div>
+      <div>
+        <div class="study-head"><h2 class="h3">Up next</h2></div>
+        <ol class="agenda" id="st-agenda"></ol>
+      </div>
+    </section>
+
+    <section class="wrap study-block">
+      <div class="study-head"><h2 class="h3">Courses &amp; boards</h2></div>
+      <div class="courses" id="st-courses"></div>
+    </section>
+
+    <section class="wrap study-block">
+      <details class="rules panel">
+        <summary>House rules</summary>
+        <ul>
+          <li>Every item has a due date at 23:59 Mountain, set before the term starts.</li>
+          <li>Homework counts once it's turned in and passes its checks. Board milestones count when they're done; review milestones are a design review.</li>
+          <li>Two late passes per term. Each moves one deadline 48 hours later and has to be used before the original deadline.</li>
+          <li>Anything past due without a pass shows as late, and stays late after I turn it in.</li>
+        </ul>
+      </details>
+      <p class="muted small" id="st-generated"></p>
+    </section>
+  </main>
+  <script id="study-data" type="application/json">{
+ "generated": "2026-12-27T13:00:06-07:00",
+ "terms": [
+  {
+   "id": "break",
+   "name": "Winter break 2026",
+   "start": "2026-12-21",
+   "end": "2027-01-10",
+   "weekly_hours": 20,
+   "late_passes": 2
+  },
+  {
+   "id": "spring",
+   "name": "Spring 2027",
+   "start": "2027-01-11",
+   "end": "2027-05-09",
+   "weekly_hours": 5,
+   "late_passes": 2
+  }
+ ],
+ "late_pass_hours": 48,
+ "courses": [
+  {
+   "id": "cygnus",
+   "name": "CygnusX1 flight computer",
+   "kind": "pcb",
+   "color": "#b48cff"
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics: Yaw FA4 board",
+   "kind": "pcb",
+   "color": "#7dd3fc"
+  },
+  {
+   "id": "capstone",
+   "name": "Capstone PCB",
+   "kind": "pcb",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "power",
+   "name": "USB-C PD power board",
+   "short": "Power",
+   "kind": "pcb",
+   "color": "#fb923c"
+  },
+  {
+   "id": "pmpp",
+   "name": "Programming Massively Parallel Processors",
+   "short": "PMPP",
+   "kind": "study",
+   "color": "#34d399"
+  },
+  {
+   "id": "opamps",
+   "name": "Op Amps for Everyone",
+   "short": "Op Amps",
+   "kind": "study",
+   "color": "#f472b6"
+  }
+ ],
+ "items": [
+  {
+   "id": "cygnus-lib",
+   "course": "cygnus",
+   "title": "Library fixes (TMP117 pad, ICM mask, ADXL375 symbol)",
+   "kind": "milestone",
+   "release": "2026-12-26T00:00:00-07:00",
+   "due": "2026-12-28T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "cygnus-sch",
+   "course": "cygnus",
+   "title": "Schematic complete",
+   "kind": "milestone",
+   "release": "2026-12-26T00:00:00-07:00",
+   "due": "2026-12-31T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "cygnus-sch-review",
+   "course": "cygnus",
+   "title": "Schematic design review",
+   "kind": "review",
+   "release": "2026-12-31T00:00:00-07:00",
+   "due": "2027-01-01T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "cygnus-place",
+   "course": "cygnus",
+   "title": "Placement + stackup",
+   "kind": "milestone",
+   "release": "2027-01-01T00:00:00-07:00",
+   "due": "2027-01-04T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "cygnus-route",
+   "course": "cygnus",
+   "title": "Routing",
+   "kind": "milestone",
+   "release": "2027-01-03T00:00:00-07:00",
+   "due": "2027-01-06T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "cygnus-drc",
+   "course": "cygnus",
+   "title": "DRC clean + layout review",
+   "kind": "review",
+   "release": "2027-01-06T00:00:00-07:00",
+   "due": "2027-01-07T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "cygnus-order",
+   "course": "cygnus",
+   "title": "Order boards",
+   "kind": "milestone",
+   "release": "2027-01-07T00:00:00-07:00",
+   "due": "2027-01-08T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "robotics-scan",
+   "course": "robotics",
+   "title": "Scan board, capture outline + connector positions",
+   "kind": "milestone",
+   "release": "2026-12-26T00:00:00-07:00",
+   "due": "2026-12-29T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "robotics-sch",
+   "course": "robotics",
+   "title": "Schematic captured from Yaw FA4",
+   "kind": "milestone",
+   "release": "2026-12-29T00:00:00-07:00",
+   "due": "2027-01-04T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "robotics-place",
+   "course": "robotics",
+   "title": "Placement matching the physical board",
+   "kind": "milestone",
+   "release": "2027-01-04T00:00:00-07:00",
+   "due": "2027-01-07T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "robotics-route",
+   "course": "robotics",
+   "title": "Routing + DRC + review",
+   "kind": "review",
+   "release": "2027-01-07T00:00:00-07:00",
+   "due": "2027-01-09T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "robotics-order",
+   "course": "robotics",
+   "title": "Order boards",
+   "kind": "milestone",
+   "release": "2027-01-09T00:00:00-07:00",
+   "due": "2027-01-10T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "capstone-block",
+   "course": "capstone",
+   "title": "Requirements + block diagram",
+   "kind": "milestone",
+   "release": "2027-01-02T00:00:00-07:00",
+   "due": "2027-01-06T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "capstone-sch",
+   "course": "capstone",
+   "title": "Schematic complete",
+   "kind": "milestone",
+   "release": "2027-01-06T00:00:00-07:00",
+   "due": "2027-01-11T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "power-layout",
+   "course": "power",
+   "title": "Layout + DRC + review",
+   "kind": "review",
+   "release": "2026-12-27T00:00:00-07:00",
+   "due": "2026-12-30T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "power-order",
+   "course": "power",
+   "title": "Order boards + parts (expedited shipping)",
+   "kind": "milestone",
+   "release": "2026-12-27T00:00:00-07:00",
+   "due": "2026-12-31T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "power-build",
+   "course": "power",
+   "title": "Assembled + bring-up tested",
+   "kind": "milestone",
+   "release": "2027-01-01T00:00:00-07:00",
+   "due": "2027-01-10T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch03",
+   "course": "pmpp",
+   "title": "Ch. 3: Data parallelism and CUDA C",
+   "kind": "homework",
+   "release": "2026-12-25T00:00:00-07:00",
+   "due": "2026-12-28T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch04",
+   "course": "pmpp",
+   "title": "Ch. 4: Data-parallel execution model",
+   "kind": "homework",
+   "release": "2027-01-11T00:00:00-07:00",
+   "due": "2027-01-17T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch02",
+   "course": "opamps",
+   "title": "Ch. 2: Review of circuit theory",
+   "kind": "homework",
+   "release": "2027-01-18T00:00:00-07:00",
+   "due": "2027-01-24T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch05",
+   "course": "pmpp",
+   "title": "Ch. 5: CUDA memories",
+   "kind": "homework",
+   "release": "2027-01-25T00:00:00-07:00",
+   "due": "2027-01-31T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch03",
+   "course": "opamps",
+   "title": "Ch. 3: Ideal op amp equations",
+   "kind": "homework",
+   "release": "2027-02-01T00:00:00-07:00",
+   "due": "2027-02-07T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch06",
+   "course": "pmpp",
+   "title": "Ch. 6: Performance considerations",
+   "kind": "homework",
+   "release": "2027-02-08T00:00:00-07:00",
+   "due": "2027-02-14T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch04",
+   "course": "opamps",
+   "title": "Ch. 4: Single-supply op amp design",
+   "kind": "homework",
+   "release": "2027-02-15T00:00:00-07:00",
+   "due": "2027-02-21T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch07",
+   "course": "pmpp",
+   "title": "Ch. 7: Floating-point considerations",
+   "kind": "homework",
+   "release": "2027-02-22T00:00:00-07:00",
+   "due": "2027-02-28T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch05",
+   "course": "opamps",
+   "title": "Ch. 5: Feedback and stability theory",
+   "kind": "homework",
+   "release": "2027-03-01T00:00:00-07:00",
+   "due": "2027-03-07T23:59:00-07:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch08",
+   "course": "pmpp",
+   "title": "Ch. 8: Convolution",
+   "kind": "homework",
+   "release": "2027-03-08T00:00:00-07:00",
+   "due": "2027-03-14T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch06",
+   "course": "opamps",
+   "title": "Ch. 6: Non-ideal op amp equations",
+   "kind": "homework",
+   "release": "2027-03-15T00:00:00-06:00",
+   "due": "2027-03-21T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch09",
+   "course": "pmpp",
+   "title": "Ch. 9: Prefix sum",
+   "kind": "homework",
+   "release": "2027-03-29T00:00:00-06:00",
+   "due": "2027-04-04T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch07",
+   "course": "opamps",
+   "title": "Ch. 7: Voltage-feedback compensation",
+   "kind": "homework",
+   "release": "2027-04-05T00:00:00-06:00",
+   "due": "2027-04-11T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch10",
+   "course": "pmpp",
+   "title": "Ch. 10: Sparse matrix-vector multiply",
+   "kind": "homework",
+   "release": "2027-04-12T00:00:00-06:00",
+   "due": "2027-04-18T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch08",
+   "course": "opamps",
+   "title": "Ch. 8: Current-feedback op amps",
+   "kind": "homework",
+   "release": "2027-04-19T00:00:00-06:00",
+   "due": "2027-04-25T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "pmpp-ch11",
+   "course": "pmpp",
+   "title": "Ch. 11: Case study: MRI reconstruction",
+   "kind": "homework",
+   "release": "2027-04-26T00:00:00-06:00",
+   "due": "2027-05-02T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  },
+  {
+   "id": "opamps-ch09",
+   "course": "opamps",
+   "title": "Ch. 9: VFB vs CFB comparison",
+   "kind": "homework",
+   "release": "2027-05-03T00:00:00-06:00",
+   "due": "2027-05-09T23:59:00-06:00",
+   "pass": false,
+   "turned_in": null,
+   "reviewed": null
+  }
+ ],
+ "hours": []
+}</script>
+  <script src="study.js?v=18" defer></script>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 class="footer-title">Let's build something.</h2>
+      <p class="footer-lede">I'm looking for Summer 2027 internships in flight hardware, avionics and board design.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">LinkedIn</a>
+        <a class="btn" href="https://github.com/RetroGrade05">GitHub</a>
+        <a class="btn" href="Gabriel_Ohnstad_Resume.pdf?v=18">Résumé PDF</a>
+      </div>
+      <div class="footer-base">
+        <span>gabrielohnstadprofessional@gmail.com</span>
+        <span>Boulder, CO &middot; Self-hosted on my TrueNAS server</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">&times;</button></div>
+  <script src="site.js?v=18" defer></script>
+</body>
+</html>

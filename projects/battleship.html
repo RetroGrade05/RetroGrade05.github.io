@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=18">
+  <link rel="stylesheet" href="../style.css?v=19">
 </head>
 <body>
   <header class="topbar">
@@ -35,7 +35,7 @@
       <a class="back" href="../index.html#projects">All projects</a>
       <p class="kicker">Spring 2026 &middot; ECEN 2370 Embedded Software Engineering</p>
       <h1 class="display display-sm">STM32 Battleship</h1>
-      <p class="lede">Battleship on an STM32F429 Discovery board's touchscreen, written in C as my final project. It has a hunt-and-kill AI opponent, two-player hot-seat, and a hit heatmap that survives power cycles. Every line of the game code is hand-written by me, with no AI-generated code.</p>
+      <p class="lede">Battleship on an STM32F429 Discovery board's touchscreen, written in C as my final project. It has a hunt-and-kill AI opponent, two-player hot-seat, and a hit heatmap that survives power cycles. I wrote all of the game code by hand, with no AI-generated code.</p>
       <div class="chips chips-lg"><span>Embedded C</span><span>STM32F429</span><span>Interrupts</span><span>Timers</span><span>Internal flash</span><span>Hardware RNG</span><span>Touchscreen</span></div>
       <div class="links">
         <a class="btn btn-primary" href="https://github.com/RetroGrade05/Embedded-C-Battleship">Code on GitHub</a>
@@ -43,14 +43,14 @@
     </section>
 
     <section class="wrap gallery">
-      <img src="../img/battleship-heatmap.jpg?v=18" alt="The STM32F429 Discovery board showing the Battleship hit heatmap" loading="lazy" data-zoom>
-      <img src="../img/battleship-board.jpg?v=18" alt="Battleship running on the board's touchscreen" loading="lazy" data-zoom>
+      <img src="../img/battleship-heatmap.jpg?v=19" alt="The STM32F429 Discovery board showing the Battleship hit heatmap" loading="lazy" data-zoom>
+      <img src="../img/battleship-board.jpg?v=19" alt="Battleship running on the board's touchscreen" loading="lazy" data-zoom>
     </section>
 
     <section class="wrap prose-grid">
       <article class="prose">
         <h2 class="h3">The game</h2>
-        <p>The course provided the display, touchscreen and SDRAM drivers. I wrote the game on top: board and ship models, placement with rotation and collision checks, the turn loop, a touch UI with on-screen buttons, and hit and miss animations. Players place three ships (4, 3 and 2 tiles) on a 7&nbsp;&times;&nbsp;7 grid. In two-player mode the attacker sees the opponent's board with unhit ships hidden and can flip to their own board.</p>
+        <p>The course provided the display, touchscreen and SDRAM drivers. I wrote the game on top of them, including the board and ship models, placement with rotation and collision checks, the turn loop, a touch UI with on-screen buttons, and hit and miss animations. Players place three ships (4, 3 and 2 tiles) on a 7&nbsp;&times;&nbsp;7 grid. In two-player mode the attacker sees the opponent's board with unhit ships hidden and can flip to their own board.</p>
 
         <h2 class="h3">The AI</h2>
         <p>The single-player opponent hunts with the STM32's hardware random number generator. Once it lands a hit, it switches to a kill mode that probes the four tiles around the last hit until the ship sinks, then goes back to hunting.</p>
@@ -84,12 +84,12 @@
     <div class="wrap">
       <p class="kicker">Contact</p>
       <h2 class="footer-title">Let's build something.</h2>
-      <p class="footer-lede">I'm looking for Summer 2027 internships in flight hardware, avionics and board design.</p>
+      <p class="footer-lede">I like hard problems, especially ones that end with hardware flying. For summer 2027 I'm looking for internships in flight hardware, avionics and board design.</p>
       <div class="links">
-        <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email me</a>
+        <a class="btn btn-primary" href="mailto:gabrielohnstadprofessional@gmail.com">Email</a>
         <a class="btn" href="https://www.linkedin.com/in/gabrielohnstad">LinkedIn</a>
         <a class="btn" href="https://github.com/RetroGrade05">GitHub</a>
-        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf?v=18">Résumé PDF</a>
+        <a class="btn" href="../Gabriel_Ohnstad_Resume.pdf?v=19">Résumé PDF</a>
       </div>
       <div class="footer-base">
         <span>gabrielohnstadprofessional@gmail.com</span>
@@ -98,6 +98,6 @@
     </div>
   </footer>
   <div class="lightbox" hidden><img alt=""><button type="button" aria-label="Close">&times;</button></div>
-  <script src="../site.js?v=18" defer></script>
+  <script src="../site.js?v=19" defer></script>
 </body>
 </html>
